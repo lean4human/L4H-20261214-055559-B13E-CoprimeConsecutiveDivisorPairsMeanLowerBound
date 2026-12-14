@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若 n 为一，因子表只有一项，Fin 0 无元素。若 n 大于一，首因子为一，末因子为 n，最后一个合法索引选择倒数第二项和末项。",
+      "clause": "positive-divisor-order",
+      "conclusion": "设 m 为正因子数，Lean 下标 i 与 i+1 分别选中原文第 i+1 和第 i+2 个因子，形成递增排序中的邻项。",
+      "definitions": "对 n 正，整除 n 的自然数恰为正因子，并且都在一至 n 之间。Nat.nth 从零起按递增顺序枚举该有限集合。",
+      "dependencies": "计数用 Mathlib 的 Nat.divisors、Fin 和 Nat.nth，候选直接使用整除谓词。固定 Formal Conjectures 文件第 45 至 51 行给出同样的枚举对象。",
+      "hypotheses": "求和区间提供 n 至少为一，因此零不整除所用的 n。自然数整除谓词在此与正整数因子的定义相同。",
+      "nonvacuity": "正整数总有因子一，且 n 大于一时至少有一与 n 两个不同因子。以素数为例，索引类型恰有一个元素。",
+      "quantifiers": "原文对每个正整数定义因子表。Lean 的局部函数接收自然数，但命题只对闭区间一至 X 内的 n 求值。",
+      "scope_and_credit": "递增因子表出自 Erdős 与 Hall 1978 年印本第 479 页。本站目标采用 Mathlib 的零基枚举，并复用已定位的计数写法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为四时因子为一、二、四，只有第一对互素。该例区分了相邻互素对与所有互素因子对。",
+      "clause": "coprime-adjacent-count",
+      "conclusion": "局部函数返回邻项互素的索引数。每个相邻对只由它的较小一项的索引代表一次，计数值与原文 f 相同。",
+      "definitions": "Nat.Coprime 是最大公因数为一。Finset.univ 包含每个合法索引恰好一次，filter 保留满足互素条件的索引，card 取其个数。",
+      "dependencies": "依赖 Mathlib 的自然数 Coprime 定义、有限类型全域及过滤基数。固定 Erdos1100.tauPerp 写出同一数学定义。",
+      "hypotheses": "只用 n 为正和排序索引有效。无需假设 n 无平方因子，也无需对素因子的个数施加限制。",
+      "nonvacuity": "素数的唯一相邻对由一和该素数组成，计数为一。正整数四又展示了互素筛选可以剔除一对。",
+      "quantifiers": "对求和中的每个 n，先遍历全部长度为正因子数减一的索引，再逐个判断对应的邻项是否互素。",
+      "scope_and_credit": "互素邻项计数归于 Erdős 与 Hall 1978 年印本第 480 页。1989 年论文第 286 页式（1.1）后沿用同一个 f。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X 等于 X₀ 时也必须满足结论。阈值限制为至少三保证二重自然对数为正，并可通过增大任何最终阈值达到。",
+      "clause": "eventual-quantifiers",
+      "conclusion": "目标是肯定形式的最终不等式。否定它等价于存在某个正实指数，使任意至少为三的阈值之后都有一个截点，均值小于或等于所给幂。",
+      "definitions": "A 由实数类型和正性条件表示。X₀ 与 X 用自然数类型，两个下界使它们覆盖题面中相关的全部整数。",
+      "dependencies": "量词、实数正性和自然数序直接来自 Lean 与 Mathlib。判断量词次序无需借助上游定理或者过滤器约定。",
+      "hypotheses": "排除 A 为零及负数。阈值 X₀ 必须至少为三，并且仅对大于或等于 X₀ 的截点 X 检验不等式。",
+      "nonvacuity": "正实指数可取一。对任意合法阈值，X₀ 本身及其后的每个自然数都满足截点前提。",
+      "quantifiers": "先任取正实指数 A，再选择可依赖 A 的 X₀，最后要求每个达到或超过该阈值的 X 都满足严格下界。",
+      "scope_and_credit": "1978 年印本第 483 页原话中的 any fixed power 对应先固定指数。Lean 以显式阈值刻画最终成立。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finset.Icc 的两端都包含，既含零贡献的 n 等于一，也含 n 等于 X。即使 X 取最低允许值三，公式仍有定义。",
+      "clause": "strict-mean-bound",
+      "conclusion": "Lean 把幂放于小于号左边、均值放在右边，等价于两种题面用大于号写的严格下界。相等时该截点不满足结论。",
+      "definitions": "将计数提升到实数后求和并除以实数 X。两层 Real.log 给出二重自然对数，由实数指数 A 取幂。",
+      "dependencies": "Lean 表达式依赖 Mathlib 的闭区间有限集、实数加法和除法、自然对数与实数幂。1989 年式（1.11）提供该不等式的书面依据。",
+      "hypotheses": "X 至少为三，所以分母非零、内层自然对数大于一、外层自然对数为正，实数幂吻合题面含义。",
+      "nonvacuity": "对每个 X 至少为三，区间中包含 n 等于二且其计数为一，二重对数幂也为正，故该判定确实比较两个正实数。",
+      "quantifiers": "在给定正实指数和合法阈值后，对每个 X 求和。和式中的 n 遍历闭自然数区间一至 X。",
+      "scope_and_credit": "1978 年式（6）给出同一前缀和，1989 年推论 1 覆盖其最终均值下界。精确均值渐近式及逐项下界属于其他结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单个因子不能组成相邻对。空索引集意味着 Nat.nth 的两个下标都无需在 n 等于一时取值。",
+      "clause": "singleton-value",
+      "conclusion": "局部函数自己给出 tauPerp 1 等于零，和式因此含一个零项，符合中文假设以及对应英文假设。",
+      "definitions": "一的正因子集合的基数为一，自然数差一减一为零，Fin 0 的全域为空，过滤后的基数也为零。",
+      "dependencies": "此边界只需要一的正因子集、Fin 0 和空有限集过滤与基数的含义，无需外部渐近估计。",
+      "hypotheses": "仅使用 n 等于一。X 至少为三保证这一项出现，计数为零独立于 X 和指数 A。",
+      "nonvacuity": "这是最小正整数的实际输入，且位于每个求和区间。n 等于二紧随其后，并给出一对作为对照。",
+      "quantifiers": "这是局部计数在 n 等于一时的取值。每一个合法的截止 X 都包含这个 n，无需再对 n 等于一设额外条件。",
+      "scope_and_credit": "该值由 1978 年印本第 479 至 480 页的因子表和计数定义直接推出。两种题面将这一推论写成边界说明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "547e68eff3849ae01cd783b71fc2a60cdb93c7f0c12e8156fd4e4bb78e94346c",
+  "repository": "lean4human/L4H-20261214-055559-B13E-CoprimeConsecutiveDivisorPairsMeanLowerBound",
+  "reviewer_operation": "site-review-q1EMu6BUtXuPQa-70Xhr01JUhnrcbodvI5zE5SLld08",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 与 Hall 的 1978 年期刊印本第 479 页定义从一到 n 的递增因子表，第 480 页定义 f，第 483 页式（6）前写道 “We are certain that the average of f(n) is greater than any fixed power of log log n but so far have not been able to prove it.” 式（6）左侧是 n 从一到 x 的前缀和，均值以整数截点 X 归一化。第 480 页记载的初步平均阶下界、式（6）的计数恒等式以及第 482 至 484 页其他定理的证明未给出该全幂下界，故当前分类 conjecture 和登记 open-question 符合原版本。证明冻结的肯定命题会回答是，否证会给出一个固定正指数及任意远处的失败截点，足以回答否。该子问的范围是一条下界，另有平均阶的完整求值、比值的密度发散、逐点上界、平方自由极值与长互素块均值。Erdős 与 Tenenbaum 的 1989 年期刊论文以第 286 页同一计数为对象，第 288 页推论 1 式（1.11）对总和给出 X 乘以正对数幂的渐近下界。取 b 小于 log 3 减一且大于零，对所有充分大的 X，除以 X 后得到常数乘以 log X 的 b 次幂。令 t 为 log log X，则 exp(bt) 除以 t 的任意固定正次幂趋于无穷，故得到所问的严格不等式。这项完整书面答复归功于 1989 年论文，题仓目标仅含命题。正式 Lean 准入与验收需要对应 CI 产物。",
+  "source_digest": "f0d9fdf9fc684f556acc6739a2bc1ad61d1714035195a406ce3644e0e3bac8b5",
+  "target_id": "proposition"
+}
