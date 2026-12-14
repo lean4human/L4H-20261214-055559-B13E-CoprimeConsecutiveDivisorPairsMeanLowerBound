@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "909f8534a88d0c76371a224355bf011d7bce36fd203fdeb2a2781bd0a011f48d",
-      "source": {
-        "revision": "814be25a8601c740c74efc6e49fbd8adf1428097",
-        "path": "README.md",
-        "sha256": "f0d9fdf9fc684f556acc6739a2bc1ad61d1714035195a406ce3644e0e3bac8b5",
-        "authors": [
-          "Paul Erdős",
-          "R. R. Hall"
-        ],
-        "locator": "Printed p. 483, paragraph immediately before equation (6). The counting function is defined on printed p. 480.",
-        "prior_credit": "Erdős and Hall posed the conjecture in 1978. Erdős and Tenenbaum proved it in 1989 through the stronger mean lower bound in Corollary 1, equation (1.11), on printed page 288."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, write its positive divisors in increasing order as $1=d_1<\\cdots<d_{\\tau(n)}=n$. Let $\\tau_\\perp(n)$ be the number of indices $1\\le i<\\tau(n)$ for which $\\gcd(d_i,d_{i+1})=1$.\n\nFor every real $A>0$, is there an integer $X_0\\ge 3$ such that every integer $X\\ge X_0$ satisfies\n$$\\frac{1}{X}\\sum_{n=1}^{X}\\tau_\\perp(n)>(\\log\\log X)^A.$$",
@@ -36,7 +23,44 @@
           "title": "相邻互素因子对的平均个数超过二重对数的任意固定正幂",
           "value": "独立表述均值下界，明确对每个固定的正实指数，都有一个阈值，使阈值以后的每个整数截点满足该下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 等于一时无相邻对。X 等于阈值时纳入断言，X 至少为三使除法与二重对数幂采用通常实数含义。任何最终阈值都可增大到三以上。",
+        "correspondence": {
+          "conclusion": "前缀和从一加到 X 并除以 X，所得实数均值严格大于二重自然对数的 A 次幂。",
+          "correspondence": "一基索引减一即得到 Lean 索引，Finset.Icc 保留和式两端，严格小于号交换左右两项对应题面的大于号。",
+          "definitions": "每个正整数的正因子递增排列，f 计数相邻且互素的索引。Lean 用零基 Nat.nth 加 Fin 索引访问同一对相邻项。",
+          "hypotheses": "每个正实指数各自选择一个至少为三的整数阈值。评价域为该阈值及以上的所有整数截点，使用自然对数。",
+          "reviewer": "site-review-q1EMu6BUtXuPQa-70Xhr01JUhnrcbodvI5zE5SLld08",
+          "scope": "本条覆盖 1978 年那一段完整的均值下界猜想。1989 年书面推论覆盖同一函数并给出更强下界。完整平均阶及同页其他子问各有自己的结论。",
+          "source_statement": "1978 年期刊印本第 483 页式（6）前明确猜测 f 的平均值超过二重对数的任意固定幂，第 479 至 480 页定义因子顺序和 f。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。Formal Conjectures 固定文件支持计数定义的溯源。1989 年文献提供数学证明，本站目标准入与证明验收取决于固定提交的正式 CI 和产物。",
+        "domains": "A 为正实数，X₀ 和 X 是受下界限制的整数，可等价写作自然数。n 的求和域为一至 X 的正整数，i 的取值由该 n 的因子数确定。",
+        "evidence": {
+          "audit_sha256": "f4ab840c7027df3c3e46a831bf98ee6d895dd9a80321895a0a7694b217d288bf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "547e68eff3849ae01cd783b71fc2a60cdb93c7f0c12e8156fd4e4bb78e94346c"
+        },
+        "nonvacuity": "A 可以任取一个正实数，且每个合法阈值之后有无穷多个整数截点。对 n 等于二，已有一对相邻互素因子。",
+        "preparer": "site-publication-814be25a8601c740c74efc6e49fbd8adf1428097",
+        "reviewer": "site-review-q1EMu6BUtXuPQa-70Xhr01JUhnrcbodvI5zE5SLld08",
+        "source_sha256": "f0d9fdf9fc684f556acc6739a2bc1ad61d1714035195a406ce3644e0e3bac8b5",
+        "target_digest": "909f8534a88d0c76371a224355bf011d7bce36fd203fdeb2a2781bd0a011f48d"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "R. R. Hall"
+        ],
+        "locator": "Printed p. 483, paragraph immediately before equation (6). The counting function is defined on printed p. 480.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Hall posed the conjecture in 1978. Erdős and Tenenbaum proved it in 1989 through the stronger mean lower bound in Corollary 1, equation (1.11), on printed page 288.",
+        "revision": "814be25a8601c740c74efc6e49fbd8adf1428097",
+        "sha256": "f0d9fdf9fc684f556acc6739a2bc1ad61d1714035195a406ce3644e0e3bac8b5"
+      },
+      "state": "ready",
+      "target_digest": "909f8534a88d0c76371a224355bf011d7bce36fd203fdeb2a2781bd0a011f48d"
     }
   }
 }
