@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "909f8534a88d0c76371a224355bf011d7bce36fd203fdeb2a2781bd0a011f48d",
       "source": {
-        "revision": "345d98feb191c9042e58705a0fb8e40918f1494b",
+        "revision": "814be25a8601c740c74efc6e49fbd8adf1428097",
         "path": "README.md",
-        "sha256": "b09094231975d11abb237ed209d49e801ae4e9e3a5085a8685c630f6e33d7a89",
+        "sha256": "f0d9fdf9fc684f556acc6739a2bc1ad61d1714035195a406ce3644e0e3bac8b5",
         "authors": [
           "Paul Erdős",
           "R. R. Hall"
